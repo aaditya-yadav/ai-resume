@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Resume Analysis</title>
+    <link rel="icon" href="/resouces/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-inter transition-colors duration-200 antialiased selection:bg-[#FF8C00]/30">
+    <!-- Mobile Header & Menu Toggle -->
+    <div class="md:hidden flex items-center justify-between p-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 z-20 relative">
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#FF8C00] to-[#e07b00] flex items-center justify-center shadow-lg shadow-[#FF8C00]/20">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+        </div>
+        <h1 class="text-lg font-montserrat font-bold tracking-tight text-slate-900 dark:text-white">Resume<span class="text-[#FF8C00]">AI</span></h1>
+      </div>
+      <button id="mobile-menu-btn" class="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    </div>
+
+    <div class="flex h-[calc(100vh-65px)] md:h-screen overflow-hidden relative">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="absolute md:relative w-72 h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col print:hidden shadow-xl md:shadow-sm z-30 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+        <div class="p-8 hidden md:flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF8C00] to-[#e07b00] flex items-center justify-center shadow-lg shadow-[#FF8C00]/20">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          </div>
+          <h1 class="text-xl font-montserrat font-bold tracking-tight text-slate-900 dark:text-white">Resume<span class="text-[#FF8C00]">AI</span></h1>
+        </div>
+        
+        <nav class="flex-1 px-4 space-y-2 mt-4 md:mt-0">
+          <p class="px-4 text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-4">Modules</p>
+          <button id="nav-ats" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-[#FF8C00] text-white font-medium transition-all shadow-md shadow-[#FF8C00]/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            <span>ATS Scorer</span>
+          </button>
+          <button id="nav-gen" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+            <span>AI Generator</span>
+          </button>
+        </nav>
+        
+        <div class="p-6 border-t border-slate-200 dark:border-slate-800">
+          <h3 class="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-4">Recent Parses</h3>
+          <ul id="history-list" class="space-y-3 text-sm max-h-40 overflow-y-auto">
+            <!-- History items injected here -->
+          </ul>
+        </div>
+
+        <div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+          <button id="theme-toggle" class="flex items-center justify-center w-full space-x-2 py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-[#FF8C00] transition-all shadow-sm">
+            <svg id="theme-icon-dark" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+            <svg id="theme-icon-light" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            <span id="theme-text" class="font-medium text-sm">Dark Mode</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Mobile Overlay -->
+      <div id="mobile-overlay" class="absolute inset-0 bg-slate-900/50 z-20 hidden md:hidden backdrop-blur-sm transition-opacity duration-300 opacity-0"></div>
+
+      <!-- Main Content -->
+      <main class="flex-1 overflow-y-auto print:p-0 print:overflow-visible relative w-full">
+        <!-- Decorative background blob -->
+        <div class="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#FF8C00]/5 to-transparent pointer-events-none -z-10 dark:from-[#FF8C00]/10"></div>
+        
+        <div class="p-4 sm:p-8 lg:p-12">
+          <!-- Module 1: ATS Scorer -->
+          <div id="module-ats" class="max-w-6xl mx-auto space-y-8 print:hidden">
+            <header class="mb-6 sm:mb-10 text-center md:text-left">
+              <h2 class="text-3xl sm:text-4xl font-montserrat font-extrabold tracking-tight text-slate-900 dark:text-white">Resume Parser & ATS Scorer</h2>
+              <p class="text-slate-500 dark:text-slate-400 mt-3 text-base sm:text-lg max-w-2xl mx-auto md:mx-0">Compare your resume against a job description to uncover missing keywords, identify skill gaps, and boost your interview chances.</p>
+            </header>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 sm:gap-8">
+              <!-- Inputs -->
+              <div class="xl:col-span-7 space-y-6">
+                <div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 transition-all hover:shadow-md">
+                  <div class="flex items-center justify-between mb-4">
+                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Your Resume (Upload)</label>
+                    <span class="text-xs font-medium px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 rounded-md">Step 1</span>
+                  </div>
+                  <div class="w-full h-40 sm:h-48 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors cursor-pointer relative p-4 text-center">
+                    <input type="file" id="ats-resume-upload" accept=".pdf,.doc,.docx,.txt" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+                    <svg class="w-8 h-8 sm:w-10 sm:h-10 text-slate-400 mb-2 sm:mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                    <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Drag & drop your resume here</p>
+                    <p class="text-xs text-slate-400 mt-1">Supports PDF, DOCX, TXT</p>
+                    <p id="ats-resume-filename" class="text-sm font-semibold text-[#FF8C00] mt-3 hidden break-all"></p>
+                  </div>
+                </div>
+                
+                <div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 transition-all hover:shadow-md">
+                  <div class="flex items-center justify-between mb-4">
+                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Target Job Description</label>
+                    <span class="text-xs font-medium px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 rounded-md">Step 2</span>
+                  </div>
+                  <textarea id="ats-jd" class="w-full h-40 sm:h-48 p-3 sm:p-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-[#FF8C00]/50 focus:border-[#FF8C00] transition-colors resize-none text-sm placeholder-slate-400" placeholder="Paste the job description here..."></textarea>
+                </div>
+                
+                <button id="btn-analyze" class="w-full py-3 sm:py-4 bg-gradient-to-r from-[#FF8C00] to-[#f08300] hover:from-[#e07b00] hover:to-[#d67400] text-white font-bold rounded-xl shadow-lg shadow-[#FF8C00]/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-base sm:text-lg">
+                  <span>Analyze Resume Match</span>
+                </button>
+              </div>
+
+              <!-- Results -->
+              <div class="xl:col-span-5">
+                <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col h-full xl:sticky xl:top-8">
+                  <h3 class="text-xl font-montserrat font-bold mb-6 text-slate-900 dark:text-white flex items-center space-x-2">
+                    <svg class="w-5 h-5 text-[#FF8C00]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Analysis Results</span>
+                  </h3>
+                  
+                  <div id="ats-results-empty" class="flex-1 flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 py-8 sm:py-12">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-slate-50 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4 sm:mb-6">
+                      <svg class="w-8 h-8 sm:w-10 sm:h-10 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <p class="text-center max-w-xs leading-relaxed text-sm sm:text-base">Enter your resume and job description to generate a detailed match report.</p>
+                  </div>
+
+                  <div id="ats-results-content" class="hidden space-y-6 sm:space-y-8">
+                    <!-- Score -->
+                    <div class="flex flex-col items-center justify-center py-2 sm:py-4">
+                      <div class="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center rounded-full">
+                        <svg class="absolute inset-0 w-full h-full transform -rotate-90 drop-shadow-md" viewBox="0 0 100 100">
+                          <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="8" fill="transparent" class="text-slate-100 dark:text-slate-800" />
+                          <circle id="score-circle" cx="50" cy="50" r="40" stroke="#FF8C00" stroke-width="8" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" class="transition-all duration-1000 ease-out" />
+                        </svg>
+                        <div class="text-center z-10">
+                          <span id="score-text" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">0%</span>
+                          <span class="block text-xs sm:text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">Match</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <hr class="border-slate-100 dark:border-slate-800">
+
+                    <!-- Missing Keywords -->
+                    <div>
+                      <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-3 flex items-center space-x-2">
+                        <svg class="w-4 h-4 text-red-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        <span>Missing Skills & Keywords</span>
+                      </h4>
+                      <div id="missing-keywords" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- Actionable Insights -->
+                    <div>
+                      <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-3 flex items-center space-x-2">
+                        <svg class="w-4 h-4 text-blue-500 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        <span>Actionable Insights</span>
+                      </h4>
+                      <ul id="skill-gaps" class="space-y-2 sm:space-y-3"></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module 2: AI Generator -->
+          <div id="module-gen" class="max-w-6xl mx-auto space-y-6 sm:space-y-8 hidden print:block">
+            <header class="mb-6 sm:mb-10 print:hidden">
+              <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-4">
+                <div class="text-center md:text-left">
+                  <h2 class="text-3xl sm:text-4xl font-montserrat font-extrabold tracking-tight text-slate-900 dark:text-white">AI Resume Generator</h2>
+                  <p class="text-slate-500 dark:text-slate-400 mt-2 sm:mt-3 text-base sm:text-lg max-w-2xl mx-auto md:mx-0">Tailor your base profile to a specific job description instantly using AI.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+                  <select id="resume-template" class="w-full sm:w-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm rounded-xl focus:ring-[#FF8C00] focus:border-[#FF8C00] block p-2.5 shadow-sm font-medium outline-none">
+                    <option value="modern">Modern (Default)</option>
+                    <option value="classic">Classic</option>
+                    <option value="minimalist">Minimalist</option>
+                  </select>
+                  <button id="btn-print" class="w-full sm:w-auto px-5 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-medium rounded-xl shadow-md hover:bg-slate-800 dark:hover:bg-slate-100 transition-all flex items-center justify-center space-x-2 whitespace-nowrap">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    <span>Export to PDF</span>
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 sm:gap-8">
+              <!-- Inputs -->
+              <div class="xl:col-span-5 space-y-6 print:hidden">
+                <div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 transition-all hover:shadow-md">
+                  <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Base Profile (Experience, Skills)</label>
+                  <textarea id="gen-profile" class="w-full h-32 sm:h-40 p-3 sm:p-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-[#FF8C00]/50 focus:border-[#FF8C00] transition-colors resize-none text-sm placeholder-slate-400" placeholder="E.g. Software Engineer with 5 years experience in React, Node.js..."></textarea>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 transition-all hover:shadow-md">
+                  <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Target Job Description</label>
+                  <textarea id="gen-jd" class="w-full h-32 sm:h-40 p-3 sm:p-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-[#FF8C00]/50 focus:border-[#FF8C00] transition-colors resize-none text-sm placeholder-slate-400" placeholder="Paste the target JD here..."></textarea>
+                </div>
+                <button id="btn-generate" class="w-full py-3 sm:py-4 bg-gradient-to-r from-[#FF8C00] to-[#f08300] hover:from-[#e07b00] hover:to-[#d67400] text-white font-bold rounded-xl shadow-lg shadow-[#FF8C00]/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-base sm:text-lg">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                  <span>Generate Tailored Resume</span>
+                </button>
+              </div>
+
+              <!-- Preview Document -->
+              <div class="xl:col-span-7 print:col-span-12">
+                <div class="bg-white dark:bg-slate-900 p-4 sm:p-6 md:p-10 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 min-h-[600px] md:min-h-[800px] print:border-none print:shadow-none print:p-0 relative overflow-hidden overflow-x-auto">
+                  <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#FF8C00] to-[#f08300] print:hidden"></div>
+                  
+                  <div class="flex justify-between items-center mb-6 sm:mb-8 print:hidden mt-2">
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-2">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                      <span>Live Preview (Editable)</span>
+                    </h3>
+                    <span class="text-[10px] sm:text-xs font-medium bg-emerald-100 text-emerald-700 px-2 sm:px-3 py-1 rounded-full dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50">Ready</span>
+                  </div>
+                  
+                  <!-- Editable Resume Area -->
+                  <div id="resume-preview" contenteditable="true" class="template-modern focus:outline-none print:text-black print:bg-white min-w-[300px]">
+                    <h1>John Doe</h1>
+                    <p class="contact-info">john.doe@example.com &nbsp;&bull;&nbsp; (555) 123-4567 &nbsp;&bull;&nbsp; linkedin.com/in/johndoe</p>
+                    
+                    <h2>Professional Summary</h2>
+                    <p>A dedicated professional with experience in building scalable applications. Enter your base profile and a job description to generate a tailored summary here.</p>
+                    
+                    <h2>Experience</h2>
+                    <div class="mb-6">
+                      <div class="job-header">
+                        <h3>Software Engineer</h3>
+                        <span class="date">2020 - Present</span>
+                      </div>
+                      <p class="company">Tech Corp Inc.</p>
+                      <ul>
+                        <li>Developed and maintained web applications.</li>
+                        <li>Collaborated with cross-functional teams.</li>
+                      </ul>
+                    </div>
+
+                    <h2>Skills</h2>
+                    <p>JavaScript, HTML, CSS, React, Node.js</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+

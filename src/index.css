@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-montserrat: "Montserrat", sans-serif;
+    --font-inter: "Inter", sans-serif;
+  }
+}
+
+/* Print styles */
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+  .dark body {
+    background-color: white !important;
+    color: black !important;
+  }
+  .dark .prose-invert {
+    color: black !important;
+  }
+  .dark .prose-invert h1, 
+  .dark .prose-invert h2, 
+  .dark .prose-invert h3, 
+  .dark .prose-invert h4, 
+  .dark .prose-invert h5, 
+  .dark .prose-invert h6,
+  .dark .prose-invert strong {
+    color: black !important;
+  }
+  @page {
+    margin: 1cm;
+  }
+}
+
+/* Resume Templates */
+.template-modern {
+  font-family: var(--font-inter);
+  color: #334155;
+  line-height: 1.6;
+}
+.template-modern h1 {
+  font-family: var(--font-montserrat);
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  border-bottom: 4px solid #FF8C00;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+.template-modern h2 {
+  font-family: var(--font-montserrat);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+.template-modern .contact-info {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+.template-modern .job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.25rem;
+}
+.template-modern .job-header h3 {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #0f172a;
+  margin: 0;
+}
+.template-modern .date {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #64748b;
+}
+.template-modern .company {
+  font-size: 0.875rem;
+  color: #FF8C00;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.template-modern ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.template-modern li {
+  margin-bottom: 0.5rem;
+}
+
+/* Classic Template */
+.template-classic {
+  font-family: "Times New Roman", Times, serif;
+  color: #000000;
+  line-height: 1.5;
+}
+.template-classic h1 {
+  font-size: 2.5rem;
+  font-weight: normal;
+  text-align: center;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.template-classic .contact-info {
+  text-align: center;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #000;
+  padding-bottom: 1rem;
+}
+.template-classic h2 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-bottom: 1px solid #000;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.25rem;
+}
+.template-classic .job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 1rem;
+}
+.template-classic .job-header h3 {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin: 0;
+}
+.template-classic .company {
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+.template-classic ul {
+  list-style-type: square;
+  padding-left: 1.5rem;
+}
+.template-classic li {
+  margin-bottom: 0.25rem;
+}
+
+/* Minimalist Template */
+.template-minimalist {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #4a4a4a;
+  line-height: 1.6;
+  font-weight: 300;
+}
+.template-minimalist h1 {
+  font-size: 3rem;
+  font-weight: 200;
+  color: #111;
+  letter-spacing: -1px;
+  margin-bottom: 0;
+}
+.template-minimalist .contact-info {
+  font-size: 0.85rem;
+  color: #999;
+  margin-top: 0.5rem;
+  margin-bottom: 3rem;
+}
+.template-minimalist h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #111;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+.template-minimalist .job-header {
+  margin-bottom: 0.25rem;
+}
+.template-minimalist .job-header h3 {
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: #111;
+  display: inline-block;
+  margin: 0;
+  margin-right: 0.5rem;
+}
+.template-minimalist .company {
+  display: inline-block;
+  color: #999;
+}
+.template-minimalist .company::before {
+  content: "at ";
+}
+.template-minimalist .date {
+  display: block;
+  font-size: 0.85rem;
+  color: #999;
+  margin-bottom: 0.5rem;
+}
+.template-minimalist ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+.template-minimalist li {
+  position: relative;
+  padding-left: 1rem;
+  margin-bottom: 0.5rem;
+}
+.template-minimalist li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: #ccc;
+}
+
+/* Dark mode overrides for editable area when not printing */
+@media screen {
+  .dark .template-modern { color: #cbd5e1; }
+  .dark .template-modern h1 { color: #f8fafc; }
+  .dark .template-modern h2 { color: #f1f5f9; }
+  .dark .template-modern .contact-info { color: #94a3b8; }
+  .dark .template-modern .job-header h3 { color: #f8fafc; }
+  .dark .template-modern .date { color: #94a3b8; }
+
+  .dark .template-classic { color: #e2e8f0; }
+  .dark .template-classic .contact-info { border-color: #475569; color: #cbd5e1; }
+  .dark .template-classic h2 { border-color: #475569; }
+
+  .dark .template-minimalist { color: #cbd5e1; }
+  .dark .template-minimalist h1 { color: #f8fafc; }
+  .dark .template-minimalist h2 { color: #f8fafc; }
+  .dark .template-minimalist .contact-info { color: #64748b; }
+  .dark .template-minimalist .job-header h3 { color: #f8fafc; }
+  .dark .template-minimalist .company { color: #94a3b8; }
+  .dark .template-minimalist .date { color: #64748b; }
+  .dark .template-minimalist li::before { color: #475569; }
+}

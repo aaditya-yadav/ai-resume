@@ -1,0 +1,5 @@
+{
+  "name": "Resume Analyzer",
+  "description": "A vanilla JS SPA for ATS resume scoring and AI resume generation.",
+  "requestFramePermissions": []
+}
